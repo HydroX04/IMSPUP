@@ -1,0 +1,263 @@
+﻿@{
+    ViewData["ViewTitle"] = "Reports";
+}
+
+
+<div class="section dashboard">
+    <div class="row">
+
+
+        <div class="col-lg-6">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-body ">
+                        <h3 class="card-title">Overview</h3>
+                        <div class="row">
+
+                            <!-- Sales Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="ps-3">
+                                                <h6>₱ 21,190</h6>
+                                                <span>Total Profit</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                            <!-- Sales Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="ps-3">
+                                                <h6>₱ 18,300</h6>
+                                                <span>Revenue</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                            <!-- Sales Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="ps-3">
+                                                <h6>₱ 17,432</h6>
+                                                <span>Salest</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                            <!-- Sales Card -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="ps-3">
+                                                <h6>₱ 117,432</h6>
+                                                <span>Net Purchase Value</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                            <!-- Sales Card -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="ps-3">
+                                                <h6>₱ 80,432</h6>
+                                                <span>Net Sales Value</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                            <!-- Sales Card -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="ps-3">
+                                                <h6>₱ 30,432</h6>
+                                                <span>MoM Profit</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                            <!-- Sales Card -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="ps-3">
+                                                <h6>₱ 110,432</h6>
+                                                <span>YoY Profit</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-body ">
+                        <h3 class="card-title">Best Selling Category</h3>
+                        <div class="row">
+
+                            <section class="section">
+                                <div class="row">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Best Selling Category</h5>
+                                            <!-- Small tables -->
+                                            <table class="table">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">Category</th>
+                                                        <th scope="col">turn Over</th>
+                                                        <th scope="col">Increase By</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Vegetables</td>
+                                                        <td>₱ 26,000</td>
+                                                        <td>3.2%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Instant Noodles</td>
+                                                        <td>₱ 22,000</td>
+                                                        <td>2%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Households</td>
+                                                        <td>₱ 22,000</td>
+                                                        <td>1.5%</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <!-- End small tables -->
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Line Chart</h5>
+
+                    <!-- Line Chart -->
+                    <div id="lineChart"></div>
+
+                    <script>
+                        document.addEventListener("DOMContentLoaded", () => {
+                          new ApexCharts(document.querySelector("#lineChart"), {
+                            series: [{
+                              name: "Profit",
+                              data: [10, 41, 35, 51, 49, 62, 69, 91, 148]
+                            },{
+                              name: "Revenue",
+                              data: [20, 45, 36, 45, 48, 72, 65, 99, 160]
+                            }],
+                            chart: {
+                              height: 350,
+                              type: 'line',
+                              zoom: {
+                                enabled: false
+                              }
+                            },
+                            dataLabels: {
+                              enabled: false
+                            },
+                            stroke: {
+                              curve: 'straight'
+                            },
+                            grid: {
+                              row: {
+                                colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
+                                opacity: 0.5
+                              },
+                            },
+                            xaxis: {
+                              categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+                            }
+                          }).render();
+                        });
+                    </script>
+                    <!-- End Line Chart -->
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card top-selling overflow-auto">
+
+                <div class="filter">
+                    <a class="icon" href="#">See All</a>
+                </div>
+
+                <div class="card-body pb-0">
+                    <h5 class="card-title">Top Selling Stock</h5>
+
+                    <table class="table table-borderless">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Sold Quantity</th>
+                                <th scope="col">Remaining Quantity</th>
+                                <th scope="col">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Surf Excel</td>
+                                <td>30</td>
+                                <td>12</td>
+                                <td>₱ 100</td>
+                            </tr>
+                            <tr>
+                                <td>Rin</td>
+                                <td>21</td>
+                                <td>15</td>
+                                <td>₱ 207</td>
+                            </tr>
+                            <tr>
+                                <td>Parle G</td>
+                                <td>19</td>
+                                <td>17</td>
+                                <td>₱ 105</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div><!-- End Top Selling -->
+    </div>
+</div>

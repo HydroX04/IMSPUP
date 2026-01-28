@@ -1,0 +1,168 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+
+<div class="pagetitle">
+    <h1>Profile</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item">Users</li>
+            <li class="breadcrumb-item active">Profile</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+<section class="section profile">
+    <div class="row">
+        <div class="col-xl-8">
+
+            <div class="card">
+                <div class="card-body pt-3">
+                    <!-- Bordered Tabs -->
+                    <ul class="nav nav-tabs nav-tabs-bordered">
+
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview">Overview</button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit">Purchases</button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-settings">Adjustment</button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password">History</button>
+                        </li>
+
+                    </ul>
+                    <div class="tab-content pt-2">
+
+                        <div class="tab-pane fade show active profile-overview" id="profile-overview">
+                            <h5 class="card-title">Primary Detail</h5>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label ">Product Name</div>
+                                <div class="col-lg-9 col-md-8">Kopiko</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label">ProductID</div>
+                                <div class="col-lg-9 col-md-8">456568</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label">Product Category</div>
+                                <div class="col-lg-9 col-md-8">Instant Cafe</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label">Date Expiry</div>
+                                <div class="col-lg-9 col-md-8">2025/04/13</div>
+                            </div>
+
+
+                            <h5 class="card-title">Supplier Detail</h5>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label">Supplier Name</div>
+                                <div class="col-lg-9 col-md-8">Ronald Martin</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label">Contact Number</div>
+                                <div class="col-lg-9 col-md-8">9878986757</div>
+                            </div>
+
+
+                            <h5 class="card-title">Stock Location</h5>
+
+                            <div class="card">
+                                <div class="card-body">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Store Name</th>
+                                                <th scope="col">Stock In Hand</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">Sulur Branch</th>
+                                                <td>15</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Singanalur Branch</th>
+                                                <td>19</td>
+                                            </tr>
+                                            
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
+
+
+                        </div>
+
+                        <div class="tab-pane fade pt-3" id="profile-settings">
+
+
+                        </div>
+
+                        <div class="tab-pane fade pt-3" id="profile-change-password">
+                     
+
+                        </div>
+
+                    </div><!-- End Bordered Tabs -->
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-xl-4">
+
+            <div class="card">
+                <div class="card-body profile-card pt-4 flex-column align-items-center">
+
+                    <img src="~/img/KopikoBlanca.png" alt="Profile" class="rounded-circle">
+                    <h2>Kopiko Blanca</h2>
+                    <h3>Instant Cafe</h3>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 label">Opening Stock</div>
+                        <div class="col-lg-6 col-md-6">40</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 label">Remaining Stock</div>
+                        <div class="col-lg-6 col-md-6">34</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 label">On The Way</div>
+                        <div class="col-lg-6 col-md-6">15</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 label">Threshold Value</div>
+                        <div class="col-lg-6 col-md-6">12</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>

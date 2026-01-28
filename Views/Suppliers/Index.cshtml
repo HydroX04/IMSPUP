@@ -1,0 +1,118 @@
+﻿@{
+    ViewData["ViewTitle"] = "Suppliers";
+}
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Supplier</h5>
+
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#basicModal">Add Products</button>
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th>Supplier Name</th>
+                                <th>Products</th>
+                                <th>Contact Number</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>On The Way</th>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td>Richard Martin</td>
+                            <td>Kitkat</td>
+                            <td>7687764556</td>
+                            <td>richard@gmail.com</td>
+                            <td>Taking Return</td>
+                            <td>13</td>
+                        </tr>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <!-- End Table with stripped rows -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Basic Modal -->
+<div class="modal fade" id="basicModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">New Supplier</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Horizontal Form -->
+                        <h5></h5>
+                        <form>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Supplier Name</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="SupplierName">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Supplier ID</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="SupplierID">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Category</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="Category">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Products</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="Products">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Contact Number</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="ContactNumber">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label class="col-sm-2 col-form-label">Select</label>
+                                <div class="col-sm-10">
+                                    <select class="form-select" aria-label="Supplier Type">
+                                        <option selected>Supplier Type</option>
+                                        <option value="1">Taking Return</option>
+                                        <option value="2">Not Taking Return</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <button type="reset" class="btn btn-secondary">Reset</button>
+                            </div>
+                        </form><!-- End Horizontal Form -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div><!-- End Basic Modal-->

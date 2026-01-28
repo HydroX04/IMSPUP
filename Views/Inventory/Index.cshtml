@@ -1,0 +1,238 @@
+﻿@{
+    ViewData["ViewTitle"] = "Inventory";
+}
+
+<div class="pagetitle">
+    <h1>Inventory</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Inventory</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+<div class="section dashboard col-lg-12">
+    <div class="row">
+        
+        <!-- Sales Over View -->
+        <div class="card">
+
+            <div class="card-body col-lg-12">
+                <h3 class="card-title">Overall Inventory</h3>
+                <div class="row">
+
+                    <!-- Category -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card info-card sales-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Category</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="ps-3">
+                                        <h6 id="NoOfCategory">0</h6>
+                                        <span>Categories</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- End Category -->
+           
+                    <!-- Total Products -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card info-card profit-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Products</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="ps-3">
+                                        <h6 id="totalProducts">0</h6>
+                                        <span>Products</span>
+                                    </div>
+                                    <div class="ps-3">
+                                        <h6 id="totalProductsCost">₱ 0</h6>
+                                        <span>Cost</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div><!-- End Total Products -->
+
+                    <!-- Low Stocks -->
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="card info-card cost-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Low Stock</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="ps-3">
+                                        <h6 id="NoOfLowStock">0</h6>
+                                        <span>Products</span>
+                                    </div>
+                                    @* <div class="ps-3">
+                                        <h6>2</h6>
+                                        <span>Not in Stock</span>
+                                    </div> *@
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div><!-- End Low Stocks Card -->
+
+                    <!-- Products Expired -->
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="card info-card cost-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Expired Products</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="ps-3">
+                                        <h6 id="NoOfExpired">0</h6>
+                                        <span>Products</span>
+                                    </div>
+                                    <div class="ps-3">
+                                    <h6 id="ExpiredCost">₱ 0</h6>
+                                    <span>Cost</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div><!-- End Products Expired -->
+
+                </div>
+            </div>
+        </div><!-- End Sales Over View -->
+    </div>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Datatables</h5>
+
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#basicModal" id="btnAdd">Add Products</button>
+                    <!-- Table with stripped rows -->
+                    <table class="table table-hover" id="tblInventory">
+                        <thead>
+                            <tr>
+                                <th data-sortable="true" data-searchable="true">ID</th>
+                                <th data-sortable="true" data-searchable="true">Name</th>
+                                <th data-sortable="true" data-searchable="true">Category</th>
+                                <th data-sortable="true" data-searchable="true">Price</th>
+                                <th data-sortable="true" data-searchable="true">Stock</th>
+                                <th data-sortable="true" data-searchable="true">Unit</th>
+                                <th data-sortable="true" data-searchable="true">Threshold</th>
+                                <th data-sortable="true" data-searchable="true" data-type="date" data-format="YYYY/DD/MM">Expiry Date</th>
+                                <th>Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTbody">
+                        </tbody>
+                    </table>
+                    <!-- End Table with stripped rows -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Basic Modal -->
+<div class="modal fade" id="basicModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">New Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Horizontal Form -->
+                        <h5></h5>
+                        <form>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Product ID</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtProductID" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Product Name</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtProductName">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Category</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtCategory">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Price</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtPrice">
+                                </div>
+                            </div>
+
+                            @* QUANTITY *@
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Quantity</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtQuantity" value="0">
+                                </div>
+                            </div>
+
+                            @* ADJUST QUANTITY *@
+                            <div class="row mb-3" id="divAdjustQuantity" hidden>
+                                <label for="inputEmail3" class="col-sm-4 col-form-label" value="0">Add Quantity</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtAdjustQuantity" value="0">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Unit</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtUnit">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Expiry Date</label>
+                                <div class="col-sm-8">
+                                    @* <input type="text" class="form-control" id="txtExpiryDate"> *@
+                                    <input type="date" class="form-control" id="txtExpiryDate">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="inputEmail3" class="col-sm-4 col-form-label">Threshold Value</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="txtThresholdValue" value="0">
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button id="btnSubmit" type="button" class="btn btn-primary">Submit</button>
+                            </div>
+                        </form><!-- End Horizontal Form -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div><!-- End Basic Modal-->
+
+<script src="~/js/inventory/inventoryservice.js"></script>
+<script src="~/js/inventory/inventory.js"></script>

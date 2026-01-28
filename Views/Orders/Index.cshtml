@@ -1,0 +1,283 @@
+﻿@{
+    ViewData["ViewTitle"] = "Orders";
+}
+
+<div class="pagetitle">
+    <h1>Orders</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Orders</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+<div class="section dashboard col-lg-12">
+    <div class="row">
+
+        <!-- Sales Over View -->
+        <div class="card">
+
+            <div class="card-body col-lg-12">
+                <h3 class="card-title">Overall Orders</h3>
+                <div class="row">
+
+                    <!-- Sales Card -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card info-card sales-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Orders</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="ps-3">
+                                        <h6 id="totalOrder">0</h6>
+                                        <span>Order</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- End Sales Card -->
+                    <!-- Revenue Card -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card info-card revenue-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Orders</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="ps-3">
+                                        <h6 id="totalOrdersReceived">0</h6>
+                                        <span>Last 7 days</span>
+                                    </div>
+                                    <div class="ps-3">
+                                        <h6 id="totalOrdersReceivedCost">₱ 0</h6>
+                                        <span>Cost</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div><!-- End Revenue Card -->
+                    <!-- Profit Card -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card info-card profit-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Products Ordered</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="ps-3">
+                                        <h6 id="totalProductsOrdered">0</h6>
+                                        <span>Last 7 days</span>
+                                    </div>
+                                    <div class="ps-3">
+                                        <h6 id="totalProductOrderedCost">₱ 0</h6>
+                                        <span>Cost</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div><!-- End Profit Card -->
+
+                </div>
+            </div>
+        </div><!-- End Sales Over View -->
+    </div>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Orders</h5>
+
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#basicModal" id="btnNewOrder">New Order</button>
+                    <!-- Table with stripped rows -->
+                    <table class="table table-hover" id="tblOrder">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Order Reference No
+                                </th>
+                                <th>No of Products</th>
+                                <th>Total Quantity</th>
+                                <th>Total Price</th>
+                                <th>Date Orderded</th>
+                                @* <th>Action</th> *@
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <!-- End Table with stripped rows -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Basic Modal -->
+<div class="modal fade" id="basicModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">New Order</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <section class="section">
+                    <div class="row">
+                        <div class="col-lg-12">
+
+
+                            @* PRODUCTS *@
+                            <div class="card">
+                                <div class="card-body">
+                                    <div>
+                                        <h5 class="card-title">Order</h5>
+                                    </div>
+
+                                    <div class="product-column">
+                                        <!-- Table of Items -->
+                                        <div style="max-height: 300px; overflow-y: auto;">
+                                            <table class="table table-hover" id="tblProductItems">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">ID</th>
+                                                        <th scope="col">Name</th>
+                                                        <th scope="col">Category</th>
+                                                        <th scope="col">Price</th>
+                                                        <th scope="col">Unit</th>
+                                                        <th scope="col">Stock</th>
+                                                        <th scope="col">Expiry Date</th>
+                                                        <th scope="col">Action</th> <!-- Empty header for action buttons -->
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <!-- Table rows for items will be dynamically generated here -->
+                                                    <tr>
+                                                        <td>123</td>
+                                                        <td>Razer 144hz Monitor</td>
+                                                        <td>Monitor</td>
+                                                        <td>25000</td>
+                                                        <td>Piece</td>
+                                                        <td>25</td>
+                                                        <td>1/25/2030</td>
+                                                        <td>
+                                                            <div class="input-group btn-group">
+                                                                <div class="input-group-text" id="btnGroupAddon">Quantity</div>
+                                                                <input type="text" class="form-control" placeholder="Enter Quantity" aria-describedby="btnGroupAddon">
+                                                                <button type="button" class="btn btn-primary">&nbsp;Add</button>
+
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                            @* END OF PRODUCTS *@
+
+                            @* LIST OF ITEMS ORDERED *@
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Items</h5>
+
+                                    <div class="product-column">
+                                        <!-- Table of Items -->
+                                        <div style="max-height: 300px; overflow-y: auto;">
+                                            <table class="table table-hover" id="tblOrderedItems">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">ID</th>
+                                                        <th scope="col">Name</th>
+                                                        <th scope="col">Category</th>
+                                                        <th scope="col">Price</th>
+                                                        <th scope="col">Unit</th>
+                                                        <th scope="col">Quantity</th>
+                                                        <th scope="col">Total</th>
+                                                        <th scope="col">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>123</td>
+                                                        <td>Razer 144hz Monitor</td>
+                                                        <td>Monitor</td>
+                                                        <td>25000</td>
+                                                        <td>Piece</td>
+                                                        <td>25</td>
+                                                        <td>40000</td>
+                                                        <td>
+                                                            <div class="input-group btn-group">
+                                                                <button type="button" class="btn btn-danger">&nbsp;Remove</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+
+                                                    <!-- Add more rows as needed -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                            @* END OF LIST OF ITEMS ORDERED *@
+
+                            @* LIST OF ITEMS ORDERED *@
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Summary</h5>
+
+                                    <form>
+                                        
+                                        @* ORDER ID *@
+                                        <div class="row mb-3">
+                                            <label for="text" class="col-sm-2 col-form-label">Order ID</label>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control" readonly id="txtOrderIDReference" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="text" class="col-sm-2 col-form-label">Total Amount</label>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control" disabled id="txtTotalPrice" value="0">
+                                            </div>
+                                        </div>
+                                        
+                                    </form><!-- End General Form Elements -->
+
+                                </div>
+                                <div class="card-footer">
+                                    <div class="text-center">
+                                        <button type="button" class="btn btn-success" id="btnSubmitOrder">Submit Order</button>
+                                    </div>
+                                </div>
+                            </div>
+                            @* END OF LIST OF ITEMS ORDERED *@
+
+                        </div>
+                    </div>
+                </section>
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" id="btnReset">Reset</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+</div><!-- End Basic Modal-->
+
+<script src="~/js/inventory/inventoryservice.js"></script>
+<script src="~/js/order/orderservice.js"></script>
+<script src="~/js/order/order.js"></script>
+<script src="~/js/order/purchaseorderservice.js"></script>
+<script src="~/js/order/purchaseorder.js"></script>

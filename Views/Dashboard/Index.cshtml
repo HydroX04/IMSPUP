@@ -1,0 +1,300 @@
+﻿@using System.Text.Json
+@{
+    
+
+
+    @model InventorySystem.Models.DashboardModel;
+
+    ViewData["ViewTitle"] = "Dashboard";
+
+
+}
+
+<div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Monitor system-wide operations</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+<section class="section dashboard">
+    <div class="row">
+        <!-- Left side columns -->
+        <div class="col-lg-8">
+            <div class="row">
+                <!-- Sales Over View -->
+                <div class="card">
+
+                    <div class="card-body col-lg-12">
+                        <h3 class="card-title">Sales Overview <span>| This Month</span></h3>
+                        <div class="row">
+
+                            <!-- Sales Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Sales</h5>
+                                        <div class="d-flex align-items-center">
+                                            <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-cash-coin"></i>
+                                            </div>
+                                            <div class="ps-3">
+                                                <h6 id="#Sales">@String.Format(new System.Globalization.CultureInfo("fil-PH"), "{0:C}", Model.Sales)</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- End Sales Card -->
+                            <!-- Profit Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card profit-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Profit</h5>
+                                        <div class="d-flex align-items-center">
+                                            <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-percent"></i>
+                                            </div>
+                                            <div class="ps-3">
+                                                <h6 id="#Profit">@String.Format(new System.Globalization.CultureInfo("fil-PH"), "{0:C}", Model.Profit)</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- End Profit Card -->
+                            <!-- Purchase Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Purchased Item</h5>
+                                        <div class="d-flex align-items-center">
+                                            <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-cart"></i>
+                                            </div>
+                                            <div class="ps-3">
+                                                <h6 id="#PurchaseItem">@Model.PurchaseItem</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- End Purchase Card -->
+                            <!-- Purchase Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card sales-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Orders</h5>
+                                        <div class="d-flex align-items-center">
+                                            <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-cart"></i>
+                                            </div>
+                                            <div class="ps-3">
+                                                <h6 id="#Orders">@Model.Orders</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- End Purchase Card -->
+                            <!-- Cost Card -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card info-card profit-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Total Cost</h5>
+                                        <div class="d-flex align-items-center">
+                                            <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-house"></i>
+                                            </div>
+                                            <div class="ps-3">
+                                                <h6 id="#Cost">@String.Format(new System.Globalization.CultureInfo("fil-PH"), "{0:C}", Model.Cost)</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- End Cost Card -->
+                        </div>
+                     </div>
+                </div><!-- End Sales Over View -->
+                <!-- Sales and Purchase Reports -->
+
+
+                <div class="col-lg-12 ">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Sales & Purchase</h5>
+
+                            <!-- Column Chart -->
+                            <div id="columnChart"></div>
+
+                            <script>
+                                 var orders = @Html.Raw(JsonSerializer.Serialize(Model.charttotalorders));
+
+                                var purchased =@Html.Raw(JsonSerializer.Serialize(Model.chartpurchaseditems));
+
+                                var months = @Html.Raw(JsonSerializer.Serialize(Model.chartmonths));
+
+                                document.addEventListener("DOMContentLoaded", () => {
+                                  new ApexCharts(document.querySelector("#columnChart"), {
+                                    series: [{
+                                      name: 'Orders',
+                                      data: orders
+                                    }, {
+                                      name: 'Purchased Items',
+                                      data: purchased
+                                    }],
+                                    chart: {
+                                      type: 'bar',
+                                      height: 350
+                                    },
+                                    plotOptions: {
+                                      bar: {
+                                        horizontal: false,
+                                        columnWidth: '55%',
+                                        endingShape: 'rounded'
+                                      },
+                                    },
+                                    dataLabels: {
+                                      enabled: false
+                                    },
+                                    stroke: {
+                                      show: true,
+                                      width: 2,
+                                      colors: ['transparent']
+                                    },
+                                    xaxis: {
+                                      categories: months,
+                                    },
+                                    yaxis: {
+                                      title: {
+                                        text: '(Quantity)'
+                                      }
+                                    },
+                                    fill: {
+                                      opacity: 1
+                                    },
+                                    tooltip: {
+                                      y: {
+                                        formatter: function(val) {
+                                          return  val 
+                                        }
+                                      }
+                                    }
+                                  }).render();
+                                });
+                            </script>
+                            <!-- End Column Chart -->
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- End Sales and Purchase Reports -->
+
+                <!-- Top Selling -->
+                <div class="col-12">
+                    <div class="card top-selling overflow-auto">
+                        <div class="card-body pb-0">
+                            <h5 class="card-title">Top Selling Stock</h5>
+
+                            <table class="table table-borderless">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Remaining Quantity</th>
+                                        <th scope="col">Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @foreach (iteminventory item in Model.sellingstocks)
+                                    {
+                                        <tr>
+                                            <td>@item.productname</td>
+                                            <td>@item.stockleft</td>
+                                            <td>@String.Format(new System.Globalization.CultureInfo("fil-PH"), "{0:C}", item.totalsales)</td>
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+                </div><!-- End Top Selling -->
+
+            </div>
+        </div><!-- End Left side columns -->
+        <!-- Right side columns -->
+        <div class="col-lg-4">
+
+            <!-- Inventory Summary -->
+            <div class="card">
+
+                <div class="card-body col-lg-12">
+                    <h3 class="card-title">Inventory Summary <span>| All Time</span></h3>
+                    <div class="row">
+
+                        <!-- Inventory Card -->
+                        <div class="col-lg-6">
+                            <div class="card info-card profit-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Quantity In Hand</h5>
+                                    <div class="d-flex align-items-center">
+                                        <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-card-checklist"></i>
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 id="#QuantityInHand">@Model.QuantityInHand</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- End Inventory Card -->
+                        <!-- Supplies Card -->
+                        <div class="col-lg-6">
+                            <div class="card info-card sales-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Number of Users</h5>
+                                    <div class="d-flex align-items-center">
+                                        <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-person-circle"></i>
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 id="#NumberOfUsers">@Model.NumberOfUsers</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- End Supplies Card -->
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body pb-0">
+                    <h5 class="card-title">Low Quantity Stocks</h5>
+                    
+                    <div class="news">
+                        
+                        @foreach (var stock in Model.lowstocks)
+                        {
+
+                            <div class="post-item clearfix">
+                                <h4>@stock.productname</h4>
+                                <p>Remaining Quantity : @stock.stockleft<span class="badge rounded-pill bg-danger">Low</span></p>
+                            </div>
+                        }
+
+                    </div><!-- End sidebar recent posts-->
+
+                </div>
+            </div><!-- End News & Updates -->
+
+        </div><!-- End Right side columns -->
+
+    </div>
+</section>

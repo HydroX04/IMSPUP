@@ -1,0 +1,249 @@
+﻿@{
+    ViewData["ViewTitle"] = "Manage";
+}
+
+
+<div class="pagetitle">
+    <h1>@ViewData["ViewTitle"]</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">@ViewData["ViewTitle"]</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+<div class="container-fluid">
+    <div class="row">
+        <!-- Section Dashboard (70%) -->
+        <div class="col-lg-9 col-md-9 col-sm-12">
+
+            <section class="section dashboard">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+
+                            <div class="card-body">
+                                
+                                <h5 class="card-title">User Accounts</h5>
+
+                                <div class="table">
+                                    <div class="row">
+                                        <div class="col">
+                                            <button type="button" id="btnNewUser" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#basicModal"><i class="bi bi-file-person"></i>&nbsp;&nbsp;Add User</button>
+                                        </div>
+                                    </div>
+
+                                    <table class="table table-hover" id="usersTable">
+                                        <thead>
+                                            <tr>
+                                                <th>User ID</th>
+                                                <th>Role</th>
+                                                <th>Username</th>
+                                                <th data-type="date" data-format="YYYY/DD/MM">Created Date</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Section (30%) -->
+        <div class="col-lg-3 col-md-3 col-sm-12">
+            <div class="section">
+                <div class="row">
+                    <!-- Users Overview -->
+                    <div class="card">
+                        <div class="card-body row-lg-12">
+                            <h3 class="card-title">User's' Summary</h3>
+
+                            <!-- Card Body/Content -->
+                            <div class="row" id="CardBody">
+                                <div class="row-lg-3 row-md-6">
+                                    <div class="card info-card sales-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Overall Users</h5>
+                                            <div class="d-flex align-items-center">
+                                                <div class="ps-3">
+                                                    <h6 id="overallUsers">0</h6>
+                                                    @*  <span>Last 7 days</span> *@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Card Body/Content -->
+
+                            <!-- Card Body/Content -->
+                            <div class="row" id="CardBody">
+                                <div class="row-lg-3 row-md-6">
+                                    <div class="card info-card sales-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Administrators</h5>
+                                            <div class="d-flex align-items-center">
+                                                <div class="ps-3">
+                                                    <h6 id="totalAdministrators">0</h6>
+                                                    @*  <span>Last 7 days</span> *@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Card Body/Content -->
+
+
+                            <!-- Card Body/Content -->
+                            <div class="row" id="CardBody">
+                                <div class="row-lg-3 row-md-6">
+                                    <div class="card info-card sales-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Users</h5>
+                                            <div class="d-flex align-items-center">
+                                                <div class="ps-3">
+                                                    <h6 id="totalUsers">0</h6>
+                                                    @*  <span>Last 7 days</span> *@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Card Body/Content -->
+
+                            <!-- Card Body/Content -->
+                            <div class="row" id="CardBody">
+                                <div class="row-lg-3 row-md-6">
+                                    <div class="card info-card sales-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Active Users</h5>
+                                            <div class="d-flex align-items-center">
+                                                <div class="ps-3">
+                                                    <h6 id="totalActiveUsers">0</h6>
+                                                    @*  <span>Last 7 days</span> *@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Card Body/Content -->
+                            <!-- Card Body/Content -->
+                            <div class="row" id="CardBody">
+                                <div class="row-lg-3 row-md-6">
+                                    <div class="card info-card sales-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Inactive Users</h5>
+                                            <div class="d-flex align-items-center">
+                                                <div class="ps-3">
+                                                    <h6 id="totalInactiveUsers">0</h6>
+                                                    @*  <span>Last 7 days</span> *@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Card Body/Content -->
+
+
+                        </div>
+                    </div><!-- End Sales Over View -->
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- Basic Modal -->
+<div class="modal fade" id="basicModal" tabindex="-1" aria-labelledby="basicModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="ModalTitle">New User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="card">
+                    <div class="card-body">
+
+                        <br />
+                        <div class="row">
+                            <!-- Form fields -->
+                            <input type="hidden" id="userId" />
+                            <input type="hidden" id="createdDate" />
+
+                            @* User Role *@
+                            <div class="mb-3 row">
+                                <label for="ProductName" class="col-sm-4 col-form-label">Role</label>
+                                <div class="col-sm-8">
+                                    <select id="userType" name="userType" class="btn-group form-control">
+                                        <option value="1">Administrator</option>
+                                        <option value="2">User</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            @* Email *@
+                            <div class="mb-3 row">
+                                <label for="ProductName" class="col-sm-4 col-form-label">Email</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="userEmail" required>
+                                </div>
+                            </div>
+
+                            @* User Status *@
+                            <div class="mb-3 row">
+                                <label for="ProductName" class="col-sm-4 col-form-label">Status</label>
+                                <div class="col-sm-8">
+                                    <select id="userStatus" name="userStatus" class="btn-group form-control">
+                                        <option value="true">Active</option>
+                                        <option value="false">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            @* Password *@
+                            <div class="mb-3 row">
+                                <label for="ProductName" class="col-sm-4 col-form-label">Password</label>
+                                <div class="col-sm-8">
+                                    <input type="password" class="form-control" id="password" required>
+                                </div>
+                            </div>
+
+                            @* Re-password *@
+                            <div class="mb-3 row">
+                                <label for="ProductName" class="col-sm-4 col-form-label">Re-password</label>
+                                <div class="col-sm-8">
+                                    <input type="password" class="form-control" id="rePasword" required>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button id="btnSubmit" type="submit" class="btn btn-primary">Submit</button>
+                                @* <button id="btnReset" type="reset" class="btn btn-secondary">Reset</button> *@
+                            </div>
+                        </div><!-- End Horizontal Form -->
+                    </div>
+                </div>
+            </div>
+           @*  <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div> *@
+        </div>
+    </div>
+</div><!-- End Basic Modal-->
+
+<script src="~/js/Manage/userService.js"></script>
+<script src="~/js/Manage/user.js"></script>
